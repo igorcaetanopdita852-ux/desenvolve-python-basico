@@ -1,21 +1,33 @@
 import random
-nums = []
-for i in range(20):
-   nums.append(random.randint(-10, 10))
-print(nums)
 
-inicio_fatia_maior, tam_fatia_maior = 0, 0
-inicio_fatia_atual, tam_fatia_atual = 0, 0
+lista = [random.randint(-10, 10) for i in range(20)]
 
-for i in range(len(nums)):
-    if nums[i] < 0:
-        tam_fatia_atual +=1
-        if tam_fatia_atual ==1:
-            inicio_fatia_atual = 1
+print("Original:", lista)
+
+inicio = 0
+fim = 0
+maior = 0
+
+i = 0
+
+while i < len(lista):
+    if lista[i] < 0:
+        j = i
+
+        while j < len(lista) and lista[j] < 0:
+            j += 1
+
+        quantidade = j - i
+
+        if quantidade > maior:
+            maior = quantidade
+            inicio = i
+            fim = j
+
+        i = j
     else:
-        if tam_fatia_atual > tam_fatia_maior:
-            tam_fatia_maior = tam_fatia_atual
-            inicio_fatia_maior = inicio_fatia_atual
-        tam_fatia_atual = 0
-del nums[inicio_fatia_maior:inicio_fatia_maior+tam_fatia_maior]
-print(nums)
+        i += 1
+
+del lista[inicio:fim]
+
+print("Editada:", lista)
